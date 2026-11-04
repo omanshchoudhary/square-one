@@ -1,14 +1,17 @@
 # square-one
 
-Systems and distributed systems, built from first principles. Two Rust crates in one Cargo workspace (edition 2024), plus three standalone C++ projects.
+Systems and distributed systems, built from first principles. Two Rust crates in one Cargo workspace (edition 2024), plus four standalone C++ projects.
 
 ```text
+arena-allocator/     fixed-size aligned arena allocator (C++, standalone repo)
 bloom-filter/        probabilistic set membership (C++)
 consistent-hashing/  hash ring with virtual nodes (C++)
 job-scheduler/       CPU scheduling algorithms (C++)
 unix-shell/          Unix shell: fork, exec, redirects, pipes
 turing-machine/      deterministic single-tape Turing machine
 ```
+
+[`arena-allocator`](https://github.com/omanshchoudhary/arena-allocator) is maintained as a separate repository.
 
 ```bash
 cd bloom-filter && make && ./bloom
@@ -19,6 +22,16 @@ g++ -std=c++17 -o job-scheduler/js job-scheduler/src/*.cpp job-scheduler/src/sch
 cargo run -p unix-shell
 cargo run -p turing-machine -- machine.json [input]
 ```
+
+## arena-allocator
+
+A C++17 learning project implementing a fixed-size arena allocator. It reserves one backing buffer and serves aligned allocations by advancing an offset; `reset()` makes the buffer available for reuse.
+
+- Returns `nullptr` when an allocation cannot fit.
+- Disables copying so two allocator objects cannot own the same buffer.
+- The executable checks alignment, out-of-memory handling, reset reuse, and compares timings with individual `new`/`delete` calls. Treat the timing comparison as an illustration, not a formal benchmark.
+
+See the [arena-allocator README](https://github.com/omanshchoudhary/arena-allocator#build-and-run) for build and usage instructions.
 
 ## bloom-filter
 
