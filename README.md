@@ -19,3 +19,9 @@ Square-one is a portfolio of hands-on implementations across systems programming
 ## Project history
 
 Projects are ordered by when work began. Turing Machine, Unix Shell, Job Scheduler, Consistent Hashing, and Bloom Filter were first developed in square-one, then moved to standalone repositories. Their original implementation commits remain in [this repository's history](https://github.com/omanshchoudhary/square-one/commits/main); the standalone repositories were created later. Arena Allocator and Mini SQL Engine began as standalone projects, so their dates are their GitHub creation dates.
+
+## Support
+
+If these projects are useful to you, you can support my work here:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/omanshchoudhary)
